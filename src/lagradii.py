@@ -1,6 +1,6 @@
 """
 Author: A. Lassen
-Last modification: September 26th, 2025
+Last modification: October 11, 2025
 
 ------------------- Change log
 14/07/25: Fixed incorrect calculation of kpc/pixel parameters
@@ -16,8 +16,9 @@ Last modification: September 26th, 2025
           - calc_lagradii() now returns uncertainties (r_err, rphys_err) along with radii
           - Deprecated fill_zeros() function
           - Improved validation process of inputs
+11/10/25: Simplified function to calculate the SSD          
 """
-__version__ = "0.4"
+__version__ = "0.4.1"
 
 import numpy as np
 import pandas as pd
@@ -414,41 +415,21 @@ class Lag_radii():
 
         return yslice_icorr, islice_icorr
 
-    def calculate_SSD(self, yslice, islice, re_arcsec, start=1, errors=False):
-        ### Attribute unit to Re
+    def calculate_SSD(self, yslice, islice, re_arcsec, lgr_set=[1,2,3,4], errors=False):
+        ### Attribute unit to Re. Convert it to kpc
         re_arcsec *= u.arcsec
 
-        ### For normalization, we'll convert Lagrangian radii from kpc to arcsec
         kpc_per_arcsec = cosmo.kpc_proper_per_arcmin(self.z).to("kpc/arcsec")
+        re_kpc = kpc_per_arcsec * re_arcsec
 
         ### Calculate the SSD, iterating over Lagrangian radii
-        ssd = []
-        if errors: ssd_err = []
-        for k in range(start, yslice["rphys"].shape[1]):
-            ### Radii at a fixed flux percentile
-            if not errors:
-                y, i = yslice["rphys"][:, k], islice["rphys"][:, k]
-
-                diff = y - i
-                ssd.append(np.sum(np.abs(diff)))
-            else:
-                y = unumpy.uarray(yslice["rphys"][:, k], yslice["rphys_err"][:, k])
-                i = unumpy.uarray(islice["rphys"][:, k], islice["rphys_err"][:, k])
-
-                diff = y - i
-                ssd.append(np.sum(np.abs(diff)).n)
-                ssd_err.append(np.sum(np.abs(diff)).std_dev)
-                
-        ### Normalize the SSD by the effective radius Re
-        if not errors:
-            # SSD(kpc) --> arcsec and then divide them by Re (arcsec)
-            SSD_norm = ((np.sum(ssd) * u.kpc) / kpc_per_arcsec) / re_arcsec
-            assert SSD_norm.unit == u.dimensionless_unscaled, f"After normalization, SSD should be dimensionless!"
-            
-            SSD_norm = SSD_norm.value
-            return SSD_norm
-
+        irad, yrad = islice["rphys"][:, lgr_set], yslice["rphys"][:, lgr_set]
+        if errors:
+            irad_err, yrad_err = islice["rphys_err"][:, lgr_set], yslice["rphys_err"][:, lgr_set]
         else:
-            SSD_norm = (np.sum(unumpy.uarray(ssd, ssd_err)) / kpc_per_arcsec.value) / re_arcsec.value
-            return SSD_norm.n, SSD_norm.std_dev
+            irad_err, yrad_err = np.zeros_like(irad), np.zeros_like(yrad)
 
+        y = unumpy.uarray(yrad, yrad_err)
+        i = unumpy.uarray(irad, irad_err)
+
+        return np.sum(np.abs(y - i)) / re_kpc.value
