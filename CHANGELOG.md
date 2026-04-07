@@ -1,8 +1,11 @@
 # CHANGELOG.md
 *By A. Lassen & R. Smith*  
-*Last updated: September 26, 2025*
+*Last updated: April 7, 2026*
 
-------------------- Change log  
+------------------- Change log
+**07/04/26**
+- Updated readme.
+
 **26/09/25**
 - Code version 0.3.1 --> 0.4
 -- Added support for error arrays

@@ -2,10 +2,13 @@
 
 A Python class for calculating Lagrangian radii, as described in:
 
-**Smith et al. (2025)**  
-[https://ui.adsabs.harvard.edu/abs/2025arXiv250613884S/abstract]  
+**Smith et al. (2025)**
+[https://ui.adsabs.harvard.edu/abs/2025arXiv250613884S/abstract]
 
-This class is under development. If you intend to use it in your scientific project, I encourage you to drop me an email: augusto.lassen@inaf.it
+**Lassen et al. (2026)**
+[https://ui.adsabs.harvard.edu/abs/2026A%26A...706A..85L/abstract]
+
+The code presented here is currently under development. If you intend to you it in your scientific project, I strongly encourage to drop me an email: augusto.lassen@inaf.it
 
 ## Features
 
@@ -13,10 +16,3 @@ This class is under development. If you intend to use it in your scientific proj
 - Lagrangian radii estimate for different stellar populations
 - Inclination correction and deprojection
 - Calculate the Size-Shape Difference (SSD)
-
-## Installation
-
-```bash
-git clone https://github.com/AugustoLassen/lagrangian-analysis.git
-cd lagrangian-analysis
-pip install -r requirements.txt
