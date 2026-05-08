@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lagrangian-radii"
+version = "0.5.0"
+description = "Python package for calculating Lagrangian radii in astronomical images"
+readme = "README.md"
+license = {text = "LICENSE"}
+authors = [
+    {name = "A. Lassen", email = "augusto.lassen@inaf.it"}
+]
+keywords = ["astronomy", "lagrangian-radii", "image-analysis", "stellar-populations"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "astropy>=7.0.0",
+    "tqdm>=4.66.0",
+    "uncertainties>=3.2.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/augustolassen/lagrangian-radii"
+Documentation = "https://github.com/augustolassen/lagrangian-radii/blob/dev/docs"
+Repository = "https://github.com/augustolassen/lagrangian-radii"
+"Bug Tracker" = "https://github.com/augustolassen/lagrangian-radii/issues"
+Changelog = "https://github.com/augustolassen/lagrangian-radii/blob/dev/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["lagradii"]
+package-dir = {"lagradii" = "src"}
+
+[tool.setuptools.package-data]
+lagradii = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_gitignore = true
+
+[tool.pylint]
+max-line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true

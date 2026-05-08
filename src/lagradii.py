@@ -1,31 +1,17 @@
 """
 Author: A. Lassen
-Last modification: October 11, 2025
+Last modification: May 8, 2026
 
-------------------- Change log
-14/07/25: Fixed incorrect calculation of kpc/pixel parameters
-15/07/25: SSD calculation has been correctly implemented into class
-24/07/25: Updated methods for inclination correction
-29/07/25: Modularization of calc_lagradii() method
-          Added fill_zeros() utility function for error handling of edge cases in angular bin processing
-01/08/25: Updated method to calculate SSD, now including handling of uncertainties
-26/09/25: Code version 0.3.1 --> 0.4. Summary of the alterations:
-          - Added support for error arrays (err_dict)
-          - Implemented bootstrap_cumsum() for uncertainty estimation of Lagrangian radii
-          - Refactored _process_abin() to use cumulative interpolation to derive Lagrangian radii
-          - calc_lagradii() now returns uncertainties (r_err, rphys_err) along with radii
-          - Deprecated fill_zeros() function
-          - Improved validation process of inputs
-11/10/25: Simplified function to calculate the SSD          
+For a complete changelog, see CHANGELOG.md in the repository root.
 """
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 import numpy as np
 import pandas as pd
 import astropy.units as u
 
 from tqdm import tqdm
-from uncertainties import unumpy
+from uncertainties import unumpy, umath
 
 # ---- Cosmology parameters assumed
 from astropy.cosmology import FlatLambdaCDM
@@ -36,6 +22,7 @@ cosmo = FlatLambdaCDM(H0=70, Om0=0.3)
 # ===================================== //
 def bootstrap_cumsum(tab, percentiles, xcol_name="dr", ycol_name="values",
                      nboot=2000, sig_y=None, random_state=None, mode="normal"):
+    
     ### Convert percentiles to fractionals, and set up random generator
     ps = 0.01 * percentiles
     rng = np.random.default_rng(random_state)
@@ -424,6 +411,7 @@ class Lag_radii():
 
         ### Calculate the SSD, iterating over Lagrangian radii
         irad, yrad = islice["rphys"][:, lgr_set], yslice["rphys"][:, lgr_set]
+        
         if errors:
             irad_err, yrad_err = islice["rphys_err"][:, lgr_set], yslice["rphys_err"][:, lgr_set]
         else:
@@ -432,4 +420,4 @@ class Lag_radii():
         y = unumpy.uarray(yrad, yrad_err)
         i = unumpy.uarray(irad, irad_err)
 
-        return np.sum(np.abs(y - i)) / re_kpc.value
+        return np.sum(unumpy.sqrt((y - i)**2)) / re_kpc.value

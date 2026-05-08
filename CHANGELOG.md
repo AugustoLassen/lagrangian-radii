@@ -1,29 +1,61 @@
-# CHANGELOG.md
+# CHANGELOG
+
 *By A. Lassen & R. Smith*  
-*Last updated: April 7, 2026*
+*Last updated: May 8, 2026*
 
-------------------- Change log
-**07/04/26**
-- Updated readme.
+## [0.5.0] - 2026-05-08
 
-**26/09/25**
-- Code version 0.3.1 --> 0.4
--- Added support for error arrays
--- Implemented bootstrap_cumsum() to estimate uncertainties of the Lagrangian radii
--- Refactored _process_abin() to derive Lagrangian radii using interpolation on the cumulative distribution within each angular bin
--- calc_lagradii() now also returns uncertainties (r_err, rphys_err) along with radii
--- Deprecated fill_zeros() function
--- Improve validation process of input arrays and dictionaries
+### Added
+- Comprehensive pip-installable package infrastructure
+- Added example notebook demonstrating SSD methodology
+- Deprecation warning in SSD method resolved
 
-**29/07/25**  
-- Modularization of `calc_lagradii()` method  
-- Added `fill_zeros()` utility function for error handling for edge cases in angular bin processing  
+### Fixed
+- Resolved FutureWarning deprecation errors in the `calculate_SSD()` method related to uncertainty propagation
+- Updated absolute value calculation to use proper uncertainty-aware mathematical operations
 
-**24/07/25**  
-- Updated methods for inclination correction  
+### Changed
+- Code refactored to be installable as a standard Python package
+- Version bumped from 0.4.1 to 0.5.0
 
-**15/07/25**  
-- SSD calculation has been correctly implemented into class  
+---
 
-**14/07/25**  
-- Fixed incorrect calculation of kpc/pixel parameters  
+## [0.4.0] - 2025-09-26
+
+### Added
+- Support for error arrays (`err_dict`) throughout the analysis pipeline
+- `bootstrap_cumsum()` function for uncertainty estimation of Lagrangian radii via bootstrap resampling
+- Uncertainty propagation in `calc_lagradii()` method, returning both values and errors (`r_err`, `rphys_err`)
+
+### Changed
+- Refactored `_process_abin()` method to use cumulative interpolation for more accurate Lagrangian radius derivation
+- Improved input validation for arrays and dictionaries
+
+### Removed
+- Deprecated `fill_zeros()` utility function
+
+### Fixed
+- Simplified and corrected the SSD (Size-Shape Difference) calculation method
+
+---
+
+## Earlier Releases
+
+### 2025-10-11
+- Simplified SSD calculation implementation
+
+### 2025-08-01
+- Enhanced SSD calculation to properly handle uncertainty propagation with error arrays
+
+### 2025-07-29
+- Modularized the `calc_lagradii()` method for improved code organization
+- Added `fill_zeros()` utility function for handling edge cases in angular bin processing
+
+### 2025-07-24
+- Updated inclination correction methods
+
+### 2025-07-15
+- Correctly implemented SSD (Size-Shape Difference) calculation into the `Lag_radii` class
+
+### 2025-07-14
+- Fixed incorrect kpc/pixel scale calculation  
