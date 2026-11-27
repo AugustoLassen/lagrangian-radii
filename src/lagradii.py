@@ -276,11 +276,11 @@ class Lag_radii():
     def _process_abin(self, i, tab):
         ### Get sub-table for a given angular bin
         tab_i = tab.loc[tab["bin"] == i].copy()
-        tab_i.dropna(inplace=True)
+        tab_i = tab_i.dropna()
 
         ### Sort sub-table by the distance (r) from the center
         tab_i = tab_i.sort_values("dr")
-        tab_i.reset_index(drop=True, inplace=True)
+        tab_i = tab_i.reset_index(drop=True)
 
         ### Calculate the total value within this particular angular slice
         if self.rlim is None: tot_flux = tab_i["values"].sum()
@@ -328,7 +328,7 @@ class Lag_radii():
     def calc_lagradii(self, tab):
         ### Start by sorting table by angle value
         tab = tab.sort_values(by="theta", ascending=True)
-        tab.reset_index(drop=True, inplace=True)
+        tab = tab.reset_index(drop=True)
 
         ### Create the outputs
         shape = ((self.nbin, self.q.size))
