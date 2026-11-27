@@ -1,6 +1,6 @@
 # Lagrangian Radii Analysis
 
-A Python class for calculating Lagrangian radii, as described in:
+A Python package to calculate Lagrangian radii in astronomical images, as described in:
 
 **Smith et al. (2025)**
 [https://ui.adsabs.harvard.edu/abs/2025arXiv250613884S/abstract]
@@ -8,7 +8,7 @@ A Python class for calculating Lagrangian radii, as described in:
 **Lassen et al. (2026)**
 [https://ui.adsabs.harvard.edu/abs/2026A%26A...706A..85L/abstract]
 
-The code presented here is currently under development. If you intend to you it in your scientific project, I strongly encourage to drop me an email: augusto.lassen@inaf.it
+If you intend to use this package in your scientific project, I strongly encourage to drop me an email: Augusto.Lassen@eso.org | augusto.lassen@gmail.com
 
 ## Features
 
