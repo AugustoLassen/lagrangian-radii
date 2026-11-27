@@ -4,7 +4,7 @@ Last modification: November 27, 2026
 
 For a complete changelog, see CHANGELOG.md in the repository root.
 """
-__version__ = "0.5.1"
+from ._version import __version__
 
 import numpy as np
 import pandas as pd

@@ -12,11 +12,11 @@ Functions:
     - bootstrap_cumsum: Bootstrap resampling for uncertainty estimation
 """
 
+from ._version import __version__
 from .lagradii import AngSlicing, Lag_radii, bootstrap_cumsum
 
-__version__ = "0.4.1"
 __author__ = "A. Lassen"
-__email__ = "augusto.lassen@inaf.it"
+__email__ = "augusto.lassen@gmail.com"
 
 __all__ = [
     "AngSlicing",

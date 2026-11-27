@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lagrangian-radii"
-version = "0.5.0"
+dynamic = ["version"]
 description = "Python package for calculating Lagrangian radii in astronomical images"
 readme = "README.md"
 license = {text = "LICENSE"}
 authors = [
-    {name = "A. Lassen", email = "augusto.lassen@inaf.it"}
+    {name = "A. Lassen", email = "augusto.lassen@gmail.com"}
 ]
 keywords = ["astronomy", "lagrangian-radii", "image-analysis", "stellar-populations"]
 classifiers = [
@@ -45,6 +45,9 @@ Changelog = "https://github.com/augustolassen/lagrangian-radii/blob/dev/CHANGELO
 [tool.setuptools]
 packages = ["lagradii"]
 package-dir = {"lagradii" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "lagradii._version.__version__"}
 
 [tool.setuptools.package-data]
 lagradii = ["py.typed"]
