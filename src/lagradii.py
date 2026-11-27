@@ -1,10 +1,10 @@
 """
 Author: A. Lassen
-Last modification: May 8, 2026
+Last modification: November 27, 2026
 
 For a complete changelog, see CHANGELOG.md in the repository root.
 """
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 import numpy as np
 import pandas as pd
@@ -316,7 +316,10 @@ class Lag_radii():
                                                self.kpc_per_pixel * rslice_chains[key][1],
                                                self.kpc_per_pixel * rslice_chains[key][2])
             
-            else: rslice_phys_i = np.zeros_like(rslice_i)
+            else:
+                rslice_phys_i = np.zeros_like(rslice_i)
+                rslice_phys_chains = {key: (0.0, 0.0, np.zeros_like(rslice_chains[key][2]))
+                                      for key in rslice_chains.keys()}
 
             return (xslice_i, yslice_i,
                     rslice_i, rslice_phys_i,
