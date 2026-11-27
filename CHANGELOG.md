@@ -1,7 +1,21 @@
 # CHANGELOG
 
 *By A. Lassen & R. Smith*  
-*Last updated: May 8, 2026*
+*Last updated: November 27, 2026*
+
+## [0.5.1] - 2026-11-27
+
+### Fixed
+- `calc_lagradii()` no longer crashes when `Lag_radii` is created with `z=None`: Physical radii and their errors are returned as zeros in that case
+- Added `scipy` as a required dependency: astropy needs it to compute cosmological distances
+- Replaced pandas `inplace=True` calls, deprecated since `pandas` 3.1
+
+### Changed
+- The package version is now defined in a single place (`src/_version.py`)
+- Updated contact email.
+- Version bumped from 0.5.0 to 0.5.1
+
+---
 
 ## [0.5.0] - 2026-05-08
 
