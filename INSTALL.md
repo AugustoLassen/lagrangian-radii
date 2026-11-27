@@ -35,6 +35,7 @@ pip install -e ".[dev]"
   - numpy >= 1.26.0
   - pandas >= 2.2.0
   - astropy >= 7.0.0
+  - scipy >= 1.11
   - tqdm >= 4.66.0
   - uncertainties >= 3.2.2
 
