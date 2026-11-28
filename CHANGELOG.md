@@ -7,7 +7,7 @@
 
 ### Fixed
 - `calc_lagradii()` no longer crashes when `Lag_radii` is created with `z=None`: Physical radii and their errors are returned as zeros in that case
-- Added `scipy` as a required dependency: astropy needs it to compute cosmological distances
+- Added `scipy` as a required dependency: `astropy` needs it to compute cosmological distances
 - Replaced pandas `inplace=True` calls, deprecated since `pandas` 3.1
 
 ### Changed
